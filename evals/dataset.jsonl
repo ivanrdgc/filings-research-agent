@@ -1,0 +1,24 @@
+{"id": "q01", "question": "What share of its servo motor requirements did Kestrel Drives supply to Halcyon Robotics in fiscal 2024?", "answerable": true, "expected_facts": ["62%"], "expected_chunks": ["HALC-RF-01"]}
+{"id": "q02", "question": "Who was Halcyon's largest customer and what percentage of revenue did it represent?", "answerable": true, "expected_facts": ["Brightmart", "19%"], "expected_chunks": ["HALC-RF-03"]}
+{"id": "q03", "question": "What was Halcyon Robotics' total revenue in fiscal 2024?", "answerable": true, "expected_facts": ["$412.6 million"], "expected_chunks": ["HALC-MDA-01"]}
+{"id": "q04", "question": "What was Halcyon's gross margin in fiscal 2024?", "answerable": true, "expected_facts": ["38.4%"], "expected_chunks": ["HALC-MDA-01"]}
+{"id": "q05", "question": "How large was Halcyon's warranty reserve at the end of fiscal 2024?", "answerable": true, "expected_facts": ["$14.2 million"], "expected_chunks": ["HALC-RF-05"]}
+{"id": "q06", "question": "When does Halcyon's revolving credit facility mature?", "answerable": true, "expected_facts": ["March 2027"], "expected_chunks": ["HALC-MDA-03"]}
+{"id": "q07", "question": "What is Halcyon's expected capital expenditure for fiscal 2025 and what is it for?", "answerable": true, "expected_facts": ["$30 million", "Ohio"], "expected_chunks": ["HALC-MDA-03"]}
+{"id": "q08", "question": "What percentage of Meridian Freight's operating expenses was fuel in fiscal 2024?", "answerable": true, "expected_facts": ["21%"], "expected_chunks": ["MRFH-RF-01"]}
+{"id": "q09", "question": "How much would a 10% increase in diesel prices have reduced Meridian's operating income?", "answerable": true, "expected_facts": ["$23 million"], "expected_chunks": ["MRFH-RF-01"]}
+{"id": "q10", "question": "What was driver turnover in Meridian's truckload segment in fiscal 2024?", "answerable": true, "expected_facts": ["78%"], "expected_chunks": ["MRFH-RF-02"]}
+{"id": "q11", "question": "What is Meridian's leverage ratio and what covenant limit applies to it?", "answerable": true, "expected_facts": ["2.7", "3.5"], "expected_chunks": ["MRFH-RF-04"]}
+{"id": "q12", "question": "What was Meridian's operating ratio in fiscal 2024?", "answerable": true, "expected_facts": ["93.8%"], "expected_chunks": ["MRFH-MDA-01"]}
+{"id": "q13", "question": "How many shares did Meridian repurchase in fiscal 2024 and at what cost?", "answerable": true, "expected_facts": ["3.1 million", "$168.0 million"], "expected_chunks": ["MRFH-MDA-02"]}
+{"id": "q14", "question": "How much of Meridian's fiscal 2024 revenue came from truckload?", "answerable": true, "expected_facts": ["$1.92 billion"], "expected_chunks": ["MRFH-MDA-01"]}
+{"id": "q15", "question": "What portion of Verdant Grid's pre-tax earnings was supported by tax credits in fiscal 2024?", "answerable": true, "expected_facts": ["34%"], "expected_chunks": ["VGEC-RF-01"]}
+{"id": "q16", "question": "What was the average interconnection approval wait time for Verdant Grid in fiscal 2024?", "answerable": true, "expected_facts": ["38 months"], "expected_chunks": ["VGEC-RF-02"]}
+{"id": "q17", "question": "What share of Verdant Grid's project debt has floating interest rates?", "answerable": true, "expected_facts": ["58%"], "expected_chunks": ["VGEC-RF-03"]}
+{"id": "q18", "question": "What was Verdant Grid's installed capacity at the end of fiscal 2024?", "answerable": true, "expected_facts": ["4.9 gigawatts"], "expected_chunks": ["VGEC-MDA-02"]}
+{"id": "q19", "question": "At what fixed rate did Verdant Grid issue green bonds, and how much?", "answerable": true, "expected_facts": ["5.6%", "$300 million"], "expected_chunks": ["VGEC-MDA-02"]}
+{"id": "q20", "question": "What quarterly dividend did Verdant Grid's board declare?", "answerable": true, "expected_facts": ["$0.31"], "expected_chunks": ["VGEC-MDA-03"]}
+{"id": "q21", "question": "Which had higher net income in fiscal 2024, Halcyon Robotics or Verdant Grid, and what were the amounts?", "answerable": true, "expected_facts": ["Verdant", "$187 million", "$28.9 million"], "expected_chunks": ["HALC-MDA-02", "VGEC-MDA-01"]}
+{"id": "q22", "question": "Who is the chief executive officer of Halcyon Robotics?", "answerable": false, "expected_facts": [], "expected_chunks": []}
+{"id": "q23", "question": "What was Meridian Freight's operating revenue in fiscal 2019?", "answerable": false, "expected_facts": [], "expected_chunks": []}
+{"id": "q24", "question": "What is Verdant Grid's current stock price?", "answerable": false, "expected_facts": [], "expected_chunks": []}
