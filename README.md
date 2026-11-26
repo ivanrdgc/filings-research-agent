@@ -97,6 +97,23 @@ OpenAI: `pip install -e ".[openai]"`, set `OPENAI_API_KEY` and `LLM_PROVIDER=ope
 - **Behaviour:** correct-refusal rate on unanswerable questions, retry rate.
 - **Cost:** latency p50/p95, LLM calls, tokens per question (and USD if `PRICE_IN_PER_MTOK`/`PRICE_OUT_PER_MTOK` are set).
 
+### Results: Claude (`claude-sonnet-5-5`)
+
+Produced by `make eval PROVIDER=anthropic` on the same synthetic corpus and dataset, with the hashing embedder for the dense side. Full per-question table: [`reports/eval_report_anthropic.md`](reports/eval_report_anthropic.md).
+
+| End-to-end (Claude) | value |
+|---|---|
+| answerable answered correctly (all facts match) | 100% (21/21) |
+| mean LLM-judge score (0-5) | 4.96 |
+| unanswerable correctly declined | 100% (3/3) |
+| citation precision / recall | 100% / 100% |
+| answers with all numbers in cited chunks | 95% |
+| questions needing a retry | 8% |
+| latency p50 / p95 | 6.2 s / 9.2 s |
+| LLM calls / tokens per question | 3.8 / ~4,000 |
+
+Read these with care: the corpus is small (22 chunks) and synthetic, the questions are mostly single-hop, and the judge is the same model family that answers. Near-perfect scores mainly show that the graph, citations and refusal path behave correctly; a harder dataset (multi-hop, tables, real filings) is the next step before claiming quality. The one answer flagged by the "numbers in cited chunks" check is worth reading in the per-question report: the deterministic check is stricter than the judge.
+
 ### Results: mock mode only
 
 Produced by `make eval` on the bundled synthetic corpus with the **offline mock LLM** (lexical heuristics) and the hashing embedder. They show the pipeline and metrics work end to end; **they are not a measure of Claude or GPT quality**, and the mock judge is just a fact-presence proxy. Tokens are estimated (chars/4); latency is machine-dependent. Full per-question table: [`reports/eval_report.md`](reports/eval_report.md).
@@ -126,7 +143,7 @@ filings_agent/   config, models (Pydantic), text utils, embeddings, ingest, retr
 evals/           dataset.jsonl, metrics.py (pure functions), run.py (harness + markdown report)
 data/filings/    synthetic 10-K-style excerpts (~10 KB)
 tests/           chunking, retrieval, graph routing with a scripted fake LLM, HITL, schema, metrics
-reports/         committed mock-mode eval report
+reports/         committed eval reports (mock mode and Claude)
 ```
 
 ## Limitations
@@ -140,7 +157,7 @@ reports/         committed mock-mode eval report
 
 ## Next steps
 
-- Run the evaluation with real models and embeddings and publish those numbers next to the mock ones.
+- Run the evaluation with a semantic embedder (`EMBEDDINGS=sbert`/`openai`) and a harder, multi-hop dataset.
 - Ingest real EDGAR filings (with a proper declared User-Agent) and add table-aware chunking.
 - Add a reranker stage and a larger dataset with multi-hop and comparison questions.
 - Use a different model as groundedness verifier and measure judge/fact-match disagreement.
