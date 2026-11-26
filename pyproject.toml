@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filings-research-agent"
+version = "0.1.0"
+description = "LangGraph research agent with hybrid RAG, groundedness checks and an evaluation suite"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.0",
+  "langchain-core>=1.0",
+  "langchain-anthropic>=1.0",
+  "pydantic>=2.6",
+  "rank-bm25>=0.2.2",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1.0"]
+sbert = ["sentence-transformers>=3.0"]
+langfuse = ["langfuse>=3.0"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.setuptools.packages.find]
+include = ["filings_agent*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "SIM905"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
